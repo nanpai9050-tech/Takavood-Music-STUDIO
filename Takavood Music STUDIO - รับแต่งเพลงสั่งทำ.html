@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takavood Music STUDIO | รับแต่งเพลงสั่งทำตามเรื่องจริง</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind custom colors and fonts
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            midnight: '#110c1a',
+            violetGlow: '#7c3aed',
+            neonPurple: '#a855f7',
+            deepPurple: '#4c1d95',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Prompt"', 'sans-serif'],
+            display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling & atmospheric background */
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient purple glow blobs */
+    .bg-ambient {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(76, 29, 149, 0.18) 0%, transparent 50%),
+        #09090b;
+    }
+
+    /* Glassmorphism card effect */
+    .glass-card {
+      background: rgba(17, 12, 26, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.18);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card-hover {
+      transition: all 0.3s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 12px 36px rgba(124, 58, 237, 0.25);
+      transform: translateY(-4px);
+    }
+
+    /* Subtle purple glow text & button */
+    .glow-text {
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
+    }
+
+    .glow-btn {
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+      transition: all 0.25s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* Animated audio wave bars */
+    .wave-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 64px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #4c1d95, #a855f7, #e9d5ff);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+      animation: wavePulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 14px; opacity: 0.45; }
+      50% { height: 54px; opacity: 1; }
+    }
+
+    /* Mini equalizer bars for playing showcase cards */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #7c3aed, #e9d5ff);
+      transition: height 0.2s ease;
+    }
+    .eq-bars.playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
+    .eq-bars.playing .eq-bar:nth-child(2) { animation: eqBounce 0.75s ease-in-out infinite alternate 0.15s; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation: eqBounce 0.6s ease-in-out infinite alternate 0.3s; }
+    .eq-bars.playing .eq-bar:nth-child(4) { animation: eqBounce 0.8s ease-in-out infinite alternate 0.1s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; opacity: 0.55; }
+      100% { height: 16px; opacity: 1; }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4c1d95;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+
+    /* Form inputs dark theme */
+    .form-input {
+      background: rgba(9, 9, 11, 0.75);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: #f4f4f5;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-ambient min-h-screen antialiased selection:bg-violetGlow selection:text-white">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 border-b border-purple-500/15 bg-[#09090b]/80 backdrop-blur-lg">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violetGlow to-deepPurple shadow-lg shadow-purple-900/50 border border-purple-400/30">
+            <!-- Inline SVG Music Wave Icon -->
+            <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-base font-bold tracking-wide text-white group-hover:text-purple-200 transition">Takavood Music</span>
+            <span class="block text-[10px] font-medium tracking-[0.22em] text-neonPurple uppercase">STUDIO</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+          <a href="#services" class="hover:text-neonPurple transition">บริการ</a>
+          <a href="#showcase" class="hover:text-neonPurple transition">ตัวอย่างผลงาน</a>
+          <a href="#workflow" class="hover:text-neonPurple transition">ขั้นตอน</a>
+          <a href="#order" class="rounded-full bg-gradient-to-r from-violetGlow to-neonPurple px-5 py-2 text-white font-medium glow-btn">
+            สั่งทำเพลง
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-zinc-300 hover:bg-purple-900/30 hover:text-white focus:outline-none">
+          <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-purple-500/15 bg-[#110c1a]/95 backdrop-blur-xl">
+      <div class="space-y-1 px-4 pt-3 pb-5 text-sm font-medium">
+        <a href="#services" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-purple-900/40 hover:text-white">บริการและแพ็กเกจ</a>
+        <a href="#showcase" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-purple-900/40 hover:text-white">ตัวอย่างผลงาน</a>
+        <a href="#workflow" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-purple-900/40 hover:text-white">ขั้นตอนการทำงาน</a>
+        <a href="#order" class="mobile-nav-link mt-2 block rounded-xl bg-gradient-to-r from-violetGlow to-neonPurple px-4 py-3 text-center text-white font-semibold shadow-lg">
+          เริ่มส่งบรีฟเพลงของคุณ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <!-- Badge -->
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/35 bg-purple-950/40 px-4 py-1.5 text-xs font-medium text-purple-200 backdrop-blur-md">
+          <span class="h-2 w-2 rounded-full bg-neonPurple animate-pulse"></span>
+          บริการรับแต่งเพลงสั่งทำตามเรื่องจริง · Custom Song Service
+        </div>
+
+        <!-- Animated Audio Wave Bars -->
+        <div class="wave-container mb-8" aria-hidden="true">
+          <div class="wave-bar" style="animation-delay: 0.1s"></div>
+          <div class="wave-bar" style="animation-delay: 0.35s"></div>
+          <div class="wave-bar" style="animation-delay: 0.2s"></div>
+          <div class="wave-bar" style="animation-delay: 0.5s"></div>
+          <div class="wave-bar" style="animation-delay: 0.05s"></div>
+          <div class="wave-bar" style="animation-delay: 0.4s"></div>
+          <div class="wave-bar" style="animation-delay: 0.25s"></div>
+          <div class="wave-bar" style="animation-delay: 0.6s"></div>
+          <div class="wave-bar" style="animation-delay: 0.15s"></div>
+          <div class="wave-bar" style="animation-delay: 0.45s"></div>
+          <div class="wave-bar" style="animation-delay: 0.3s"></div>
+          <div class="wave-bar" style="animation-delay: 0.55s"></div>
+          <div class="wave-bar" style="animation-delay: 0.2s"></div>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-display text-3xl font-bold leading-snug tracking-tight text-white sm:text-5xl sm:leading-tight glow-text">
+          เปลี่ยนความรู้สึกที่ยังค้างคา<br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-purple-300 via-neonPurple to-violetGlow bg-clip-text text-transparent">
+            ให้เป็นบทเพลงที่มีเพียงเพลงเดียวในโลก
+          </span>
+        </h1>
+
+        <!-- Subcopy -->
+        <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          บางคำพูดบอกตรง ๆ ไม่ได้ แต่ส่งเป็นเพลงได้ — เราถ่ายทอดเรื่องราว ความทรงจำ และอารมณ์ที่ลึกที่สุดของคุณ
+          ออกมาเป็นเนื้อร้องและทำนองที่เขียนขึ้นเฉพาะคุณเท่านั้น
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <a href="#order" class="w-full sm:w-auto rounded-full bg-gradient-to-r from-violetGlow to-neonPurple px-8 py-3.5 text-sm font-semibold text-white glow-btn">
+            เริ่มส่งบรีฟเพลงของคุณ
+          </a>
+          <a href="#showcase" class="w-full sm:w-auto rounded-full border border-purple-500/40 bg-midnight/70 px-8 py-3.5 text-sm font-medium text-purple-100 backdrop-blur-md hover:border-neonPurple hover:bg-purple-950/50 transition">
+            ฟังตัวอย่างผลงาน
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES & PACKAGES ==================== -->
+    <section id="services" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neonPurple">Services &amp; Packages</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">บริการและแพ็กเกจสั่งทำเพลง</h2>
+          <p class="mt-2 text-sm text-zinc-400">เลือกแพ็กเกจที่เหมาะกับเรื่องราวของคุณ แล้วเริ่มส่งบรีฟได้ทันที</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
+          <!-- Package 1: Lyric Only -->
+          <div class="glass-card glass-card-hover flex flex-col rounded-2xl p-6 sm:p-7">
+            <div class="mb-4">
+              <span class="inline-block rounded-md bg-purple-950/80 border border-purple-500/30 px-2.5 py-1 text-[11px] font-medium text-purple-300">เริ่มต้น</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-white">เนื้อร้องอย่างเดียว</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Lyric Only</p>
+            </div>
+            <p class="text-sm text-zinc-300 mb-5">เหมาะสำหรับผู้ที่มีทำนองในใจแล้ว หรือต้องการบทเพลงเขียนพิเศษเพื่อนำไปต่อยอดเอง</p>
+            <ul class="space-y-2.5 text-sm text-zinc-300 flex-1 mb-6">
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>เขียนเนื้อร้องตามสตอรี่จริง (Verse / Hook / Bridge)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>จัดวางสัมผัสและจังหวะการร้องให้ลื่นหู</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ปรับแก้คำร้องได้ 2 ครั้ง</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ส่งมอบไฟล์ข้อความ/PDF พร้อมโน้ตอารมณ์</span>
+              </li>
+            </ul>
+            <button type="button" data-select-package="เนื้อร้องอย่างเดียว (Lyric Only)" class="select-package-btn w-full rounded-xl border border-purple-500/45 bg-purple-950/40 py-3 text-sm font-semibold text-purple-100 hover:bg-violetGlow hover:text-white hover:border-transparent transition">
+              เลือกแพ็กเกจนี้
+            </button>
+          </div>
+
+          <!-- Package 2: Standard Custom Song (Recommended) -->
+          <div class="relative glass-card glass-card-hover flex flex-col rounded-2xl p-6 sm:p-7 border-neonPurple/60 bg-gradient-to-b from-purple-950/40 to-midnight/85 shadow-xl shadow-purple-900/30">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span class="rounded-full bg-gradient-to-r from-violetGlow to-neonPurple px-4 py-1 text-xs font-semibold text-white shadow-lg shadow-purple-700/50">
+                ★ แนะนำยอดนิยม
+              </span>
+            </div>
+            <div class="mb-4 pt-2">
+              <span class="inline-block rounded-md bg-violetGlow/30 border border-neonPurple/50 px-2.5 py-1 text-[11px] font-medium text-purple-200">ครบจบพร้อมฟัง</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-white">เนื้อร้อง + ทำนอง</h3>
+              <p class="text-xs text-purple-200/80 mt-0.5">Standard Custom Song</p>
+            </div>
+            <p class="text-sm text-zinc-200 mb-5">เปลี่ยนเรื่องราวของคุณให้เป็นเพลงที่เปิดฟังได้จริง ทั้งเนื้อร้อง ทำนอง และเสียงร้องตามอารมณ์ที่บรีฟ</p>
+            <ul class="space-y-2.5 text-sm text-zinc-200 flex-1 mb-6">
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>แต่งเนื้อร้อง + วางทำนองเฉพาะเรื่องราวของคุณ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>เลือกแนวเพลง อารมณ์ และจังหวะได้เต็มที่</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ปรับแก้รายละเอียดได้ 3 ครั้งจนกว่าจะลงตัว</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ได้รับไฟล์เสียงคุณภาพสูง (MP3 / WAV) + เนื้อเพลง</span>
+              </li>
+            </ul>
+            <button type="button" data-select-package="เนื้อร้อง + ทำนอง (Standard Custom Song)" class="select-package-btn w-full rounded-xl bg-gradient-to-r from-violetGlow to-neonPurple py-3 text-sm font-semibold text-white glow-btn">
+              เลือกแพ็กเกจแนะนำ
+            </button>
+          </div>
+
+          <!-- Package 3: Premium Story Song -->
+          <div class="glass-card glass-card-hover flex flex-col rounded-2xl p-6 sm:p-7">
+            <div class="mb-4">
+              <span class="inline-block rounded-md bg-purple-950/80 border border-purple-500/30 px-2.5 py-1 text-[11px] font-medium text-purple-300">พรีเมียม</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-white">ฟูลโปรดักชัน / ของขวัญพิเศษ</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Premium Story Song</p>
+            </div>
+            <p class="text-sm text-zinc-300 mb-5">สำหรับโอกาสสำคัญ วันครบรอบ ของขวัญที่มีเพียงชิ้นเดียว หรืองานแบรนด์/โปรเจกต์ที่ต้องการความสมบูรณ์แบบ</p>
+            <ul class="space-y-2.5 text-sm text-zinc-300 flex-1 mb-6">
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ทุกอย่างในแพ็กเกจ Standard แบบเจาะลึกพิเศษ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ใส่ชื่อ/คำเฉพาะ/รายละเอียดความทรงจำได้อย่างละเมียด</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>เลือกเวอร์ชันพิเศษได้ (เช่น Acoustic / Piano / Full Band)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neonPurple mt-0.5">✓</span>
+                <span>ไฟล์เสียง Master + Instrumental + การ์ดเนื้อเพลงดีไซน์สวย</span>
+              </li>
+            </ul>
+            <button type="button" data-select-package="ฟูลโปรดักชัน / เพลงของขวัญพิเศษ (Premium Story Song)" class="select-package-btn w-full rounded-xl border border-purple-500/45 bg-purple-950/40 py-3 text-sm font-semibold text-purple-100 hover:bg-violetGlow hover:text-white hover:border-transparent transition">
+              เลือกแพ็กเกจนี้
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUDIO SHOWCASE ==================== -->
+    <section id="showcase" class="py-16 sm:py-20 bg-[#0d0914]/60 border-y border-purple-500/10">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neonPurple">Audio Showcase</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">ตัวอย่างผลงานและมู้ดเพลง</h2>
+          <p class="mt-2 text-sm text-zinc-400">กดปุ่มเล่นเพื่อฟังบรรยากาศ หรืออัปโหลดไฟล์เพลงตัวอย่างของคุณเพิ่มเข้าลิสต์ได้ทันที</p>
+        </div>
+
+        <!-- Upload Sample Song Card -->
+        <div class="glass-card mb-8 rounded-3xl p-5 sm:p-6 border border-purple-500/35 bg-gradient-to-br from-purple-950/35 to-midnight/85">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end">
+            <div class="grid flex-1 grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <label for="sample-title" class="block text-xs font-medium text-purple-200 mb-1.5">
+                  ชื่อเพลง (เว้นว่างจะใช้ชื่อไฟล์)
+                </label>
+                <input
+                  type="text"
+                  id="sample-title"
+                  placeholder="เช่น คืนที่ฝนตกในใจ"
+                  class="form-input w-full rounded-xl px-4 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <label for="sample-mood" class="block text-xs font-medium text-purple-200 mb-1.5">
+                  มู้ด / แนวเพลง (Tag)
+                </label>
+                <input
+                  type="text"
+                  id="sample-mood"
+                  placeholder="เช่น เศร้าซึ้ง / อินดี้ป็อป / บัลลาด"
+                  class="form-input w-full rounded-xl px-4 py-2.5 text-sm"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <input
+                type="file"
+                id="sample-file-input"
+                accept=".mp3,.wav,.m4a,.ogg,audio/*"
+                multiple
+                class="hidden"
+              />
+              <button
+                type="button"
+                id="trigger-sample-upload-btn"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violetGlow to-neonPurple px-6 py-3 text-sm font-semibold text-white glow-btn active:scale-95 transition cursor-pointer"
+              >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                อัปโหลดเพลงตัวอย่าง
+              </button>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-zinc-400">
+            รองรับไฟล์ <span class="text-purple-300">.mp3, .wav, .m4a, .ogg</span> · เลือกได้หลายไฟล์พร้อมกัน · เล่นฟังได้ทันทีในหน้านี้
+          </p>
+        </div>
+
+        <div id="showcase-grid" class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <!-- Track 1 -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4" data-track-id="0" data-duration="198">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-semibold text-white">เงาของคนที่ไม่เคยลืม</h3>
+                <p class="text-xs text-purple-300 mt-0.5">Sad Ballad · 72 BPM</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-purple-950/90 border border-purple-500/30 px-2.5 py-0.5 text-[11px] text-purple-200">เศร้าจุก ๆ</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">เปียโนช้า ๆ ผสมเสียงร้องนุ่มลึก ถ่ายทอดความคิดถึงในคืนที่เงียบที่สุด</p>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" class="track-play-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violetGlow to-neonPurple text-white shadow-lg shadow-purple-900/50 hover:scale-105 transition" aria-label="เล่นตัวอย่าง">
+                <svg class="icon-play h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div class="flex-1">
+                <div class="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                  <div class="track-progress h-full w-0 rounded-full bg-gradient-to-r from-violetGlow to-purple-300 transition-all duration-150"></div>
+                </div>
+                <div class="mt-1.5 flex justify-between text-[11px] text-zinc-500 font-mono">
+                  <span class="track-current">0:00</span>
+                  <span>3:18</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track 2 -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4" data-track-id="1" data-duration="214">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-semibold text-white">ความลับในแสงจันทร์สีม่วง</h3>
+                <p class="text-xs text-purple-300 mt-0.5">Dark Indie Pop · 88 BPM</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-purple-950/90 border border-purple-500/30 px-2.5 py-0.5 text-[11px] text-purple-200">หม่นลึกลับ</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">ซินธ์หม่น ๆ บรรยากาศลึกลับแต่ติดหู เหมาะกับเรื่องราวที่ยังบอกใครไม่ได้</p>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" class="track-play-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violetGlow to-neonPurple text-white shadow-lg shadow-purple-900/50 hover:scale-105 transition" aria-label="เล่นตัวอย่าง">
+                <svg class="icon-play h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div class="flex-1">
+                <div class="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                  <div class="track-progress h-full w-0 rounded-full bg-gradient-to-r from-violetGlow to-purple-300 transition-all duration-150"></div>
+                </div>
+                <div class="mt-1.5 flex justify-between text-[11px] text-zinc-500 font-mono">
+                  <span class="track-current">0:00</span>
+                  <span>3:34</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track 3 -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4" data-track-id="2" data-duration="185">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-semibold text-white">ขอบคุณที่ยังอยู่ตรงนี้</h3>
+                <p class="text-xs text-purple-300 mt-0.5">Warm Acoustic Pop · 96 BPM</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-purple-950/90 border border-purple-500/30 px-2.5 py-0.5 text-[11px] text-purple-200">อบอุ่นปนเศร้า</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">กีตาร์โปร่งอบอุ่นซึ้งกินใจ เหมาะสำหรับมอบเป็นของขวัญวันครบรอบหรือคำขอบคุณ</p>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" class="track-play-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violetGlow to-neonPurple text-white shadow-lg shadow-purple-900/50 hover:scale-105 transition" aria-label="เล่นตัวอย่าง">
+                <svg class="icon-play h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div class="flex-1">
+                <div class="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                  <div class="track-progress h-full w-0 rounded-full bg-gradient-to-r from-violetGlow to-purple-300 transition-all duration-150"></div>
+                </div>
+                <div class="mt-1.5 flex justify-between text-[11px] text-zinc-500 font-mono">
+                  <span class="track-current">0:00</span>
+                  <span>3:05</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKFLOW ==================== -->
+    <section id="workflow" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neonPurple">Workflow</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">ขั้นตอนการทำงาน 4 ขั้นตอนง่าย ๆ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass-card rounded-2xl p-6 relative">
+            <span class="font-display text-3xl font-bold text-purple-500/40">01</span>
+            <h3 class="mt-2 font-display text-lg font-semibold text-white">ส่งบรีฟ</h3>
+            <p class="mt-2 text-sm text-zinc-400">เล่าเรื่องราว อารมณ์ แนวเพลง และส่งลิงก์อ้างอิงผ่านฟอร์มด้านล่าง</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 relative">
+            <span class="font-display text-3xl font-bold text-purple-500/40">02</span>
+            <h3 class="mt-2 font-display text-lg font-semibold text-white">วางโครงเรื่องและทำนอง</h3>
+            <p class="mt-2 text-sm text-zinc-400">เราออกแบบเนื้อร้อง สัมผัส และเมโลดี้ให้เข้ากับความรู้สึกของคุณที่สุด</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 relative">
+            <span class="font-display text-3xl font-bold text-purple-500/40">03</span>
+            <h3 class="mt-2 font-display text-lg font-semibold text-white">ปรับแก้ตามต้องการ</h3>
+            <p class="mt-2 text-sm text-zinc-400">ส่งเดโม่ให้ฟังเพื่อเช็กอารมณ์ และปรับแก้คำร้องหรือจังหวะตามแพ็กเกจ</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 relative">
+            <span class="font-display text-3xl font-bold text-purple-500/40">04</span>
+            <h3 class="mt-2 font-display text-lg font-semibold text-white">รับไฟล์เพลงคุณภาพสูง</h3>
+            <p class="mt-2 text-sm text-zinc-400">ส่งมอบไฟล์เพลงพร้อมใช้งานและเนื้อร้องฉบับสมบูรณ์ให้คุณเก็บไว้ตลอดไป</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE ORDER FORM ==================== -->
+    <section id="order" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neonPurple">Order Form</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">แบบฟอร์มบรีฟสั่งทำเพลง</h2>
+          <p class="mt-2 text-sm text-zinc-400">กรอกรายละเอียดเท่าที่มี ระบบจะสรุปเป็นข้อความพร้อมคัดลอกส่งทาง LINE ให้ทันที</p>
+        </div>
+
+        <form id="brief-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Name / Contact -->
+          <div>
+            <label for="contact" class="block text-sm font-medium text-purple-100 mb-2">
+              ชื่อ / ช่องทางติดต่อ (LINE ID หรือเบอร์โทร) <span class="text-neonPurple">*</span>
+            </label>
+            <input type="text" id="contact" required placeholder="เช่น คุณเอ / LINE: @yourid หรือ 08x-xxx-xxxx" class="form-input w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+
+          <!-- Package -->
+          <div>
+            <label for="package" class="block text-sm font-medium text-purple-100 mb-2">
+              แพ็กเกจที่เลือก <span class="text-neonPurple">*</span>
+            </label>
+            <select id="package" required class="form-input w-full rounded-xl px-4 py-3 text-sm">
+              <option value="เนื้อร้อง + ทำนอง (Standard Custom Song)">เนื้อร้อง + ทำนอง (Standard Custom Song) — แนะนำ</option>
+              <option value="เนื้อร้องอย่างเดียว (Lyric Only)">เนื้อร้องอย่างเดียว (Lyric Only)</option>
+              <option value="ฟูลโปรดักชัน / เพลงของขวัญพิเศษ (Premium Story Song)">ฟูลโปรดักชัน / เพลงของขวัญพิเศษ (Premium Story Song)</option>
+            </select>
+          </div>
+
+          <!-- Recipient & Mood Grid -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="recipient" class="block text-sm font-medium text-purple-100 mb-2">คนที่เป็นเจ้าของเพลงนี้</label>
+              <select id="recipient" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                <option value="แต่งให้ตัวเอง">แต่งให้ตัวเอง</option>
+                <option value="คนรัก">คนรัก</option>
+                <option value="คนที่จากไป">คนที่จากไป</option>
+                <option value="คนที่ยังลืมไม่ได้">คนที่ยังลืมไม่ได้</option>
+                <option value="แบรนด์/โปรเจกต์">แบรนด์ / โปรเจกต์</option>
+              </select>
+            </div>
+            <div>
+              <label for="mood" class="block text-sm font-medium text-purple-100 mb-2">โทนและอารมณ์</label>
+              <select id="mood" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                <option value="เศร้าจุก ๆ">เศร้าจุก ๆ</option>
+                <option value="คิดถึงเงียบ ๆ">คิดถึงเงียบ ๆ</option>
+                <option value="หม่นลึกลับ">หม่นลึกลับ</option>
+                <option value="อบอุ่นปนเศร้า">อบอุ่นปนเศร้า</option>
+                <option value="สดใส">สดใส</option>
+                <option value="กวน ๆ">กวน ๆ</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tempo & Genre Grid -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="tempo" class="block text-sm font-medium text-purple-100 mb-2">จังหวะเพลง</label>
+              <select id="tempo" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                <option value="ช้า">ช้า (Slow)</option>
+                <option value="ปานกลาง">ปานกลาง (Medium)</option>
+                <option value="เร็ว">เร็ว (Upbeat)</option>
+              </select>
+            </div>
+            <div>
+              <label for="genre" class="block text-sm font-medium text-purple-100 mb-2">สไตล์ดนตรี</label>
+              <select id="genre" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                <option value="Ballad">Ballad (ช้า ซึ้ง)</option>
+                <option value="Indie Pop">Indie Pop (ร่วมสมัย หม่น ๆ)</option>
+                <option value="Pop">Pop (ฟังง่าย ติดหู)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Story -->
+          <div>
+            <label for="story" class="block text-sm font-medium text-purple-100 mb-2">
+              เรื่องราวหลัก / ความลับที่อยากเล่า <span class="text-neonPurple">*</span>
+            </label>
+            <textarea id="story" rows="4" required placeholder="เล่าเหตุการณ์ ความทรงจำ หรือความรู้สึกที่อยากให้เราถ่ายทอดลงในเพลงนี้..." class="form-input w-full rounded-xl px-4 py-3 text-sm resize-y"></textarea>
+          </div>
+
+          <!-- Keywords -->
+          <div>
+            <label for="keywords" class="block text-sm font-medium text-purple-100 mb-2">คำหรือประโยคสำคัญที่ต้องมี (ถ้ามี)</label>
+            <input type="text" id="keywords" placeholder="เช่น ชื่อคน, สถานที่, หรือประโยคที่เคยพูดกัน" class="form-input w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+
+          <!-- Reference Link & Due Date Grid -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="refLink" class="block text-sm font-medium text-purple-100 mb-2">ลิงก์เพลงอ้างอิงที่ชอบ (ถ้ามี)</label>
+              <input type="url" id="refLink" placeholder="https://youtube.com/..." class="form-input w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label for="dueDate" class="block text-sm font-medium text-purple-100 mb-2">วันที่ต้องการรับไฟล์</label>
+              <input type="date" id="dueDate" class="form-input w-full rounded-xl px-4 py-3 text-sm [color-scheme:dark]" />
+            </div>
+          </div>
+
+          <!-- Audio Guide Upload + Live Preview Player -->
+          <div>
+            <label for="audioUpload" class="block text-sm font-medium text-purple-100 mb-2">
+              อัปโหลดไฟล์เสียงไกด์ / ตัวอย่าง (ถ้ามี)
+            </label>
+            <input
+              type="file"
+              id="audioUpload"
+              accept="audio/*"
+              class="block w-full text-sm text-zinc-400 file:mr-4 file:rounded-xl file:border-0 file:bg-purple-900/60 file:px-4 file:py-2.5 file:text-xs file:font-semibold file:text-purple-100 hover:file:bg-violetGlow transition cursor-pointer"
+            />
+            <div id="audioPreviewWrapper" class="hidden mt-3 rounded-xl border border-purple-500/30 bg-obsidian/80 p-3">
+              <p id="audioFileName" class="text-xs text-purple-300 mb-2 truncate"></p>
+              <audio id="audioPreviewPlayer" controls class="w-full h-9"></audio>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-violetGlow to-neonPurple py-4 text-base font-bold text-white glow-btn">
+            สรุปบรีฟและสั่งทำเพลง
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-purple-500/15 bg-[#07060a] py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center">
+      <h3 class="font-display text-xl font-bold text-white">Takavood Music <span class="text-neonPurple">STUDIO</span></h3>
+      <p class="mt-2 text-xs text-zinc-500">เปลี่ยนเรื่องราวที่ยังค้างคา ให้เป็นบทเพลงที่มีเพียงเพลงเดียวในโลก</p>
+
+      <!-- Editable Placeholder Links -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-medium">
+        <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" rel="noopener noreferrer" class="rounded-full border border-purple-500/30 bg-midnight px-4 py-2 text-purple-200 hover:border-neonPurple hover:text-white transition">
+          LINE
+        </a>
+        <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" class="rounded-full border border-purple-500/30 bg-midnight px-4 py-2 text-purple-200 hover:border-neonPurple hover:text-white transition">
+          YouTube
+        </a>
+        <a href="https://facebook.com/YOUR_PAGE" target="_blank" rel="noopener noreferrer" class="rounded-full border border-purple-500/30 bg-midnight px-4 py-2 text-purple-200 hover:border-neonPurple hover:text-white transition">
+          Facebook
+        </a>
+        <a href="https://suno.com/@YOUR_PROFILE" target="_blank" rel="noopener noreferrer" class="rounded-full border border-purple-500/30 bg-midnight px-4 py-2 text-purple-200 hover:border-neonPurple hover:text-white transition">
+          Suno
+        </a>
+      </div>
+
+      <p class="mt-8 text-[11px] text-zinc-600">© <span id="year"></span> Takavood Music STUDIO. สงวนลิขสิทธิ์.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SUMMARY MODAL ==================== -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-7 border border-neonPurple/45 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-bold text-white">สรุปบรีฟสั่งทำเพลงของคุณ</h3>
+        <button id="close-modal-btn" type="button" class="rounded-lg p-1.5 text-zinc-400 hover:bg-purple-900/40 hover:text-white" aria-label="ปิดหน้าต่าง">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <textarea id="summary-text" readonly rows="12" class="form-input w-full rounded-xl p-4 text-xs sm:text-sm leading-relaxed font-mono resize-none"></textarea>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-3">
+        <button id="copy-brief-btn" type="button" class="flex-1 rounded-xl bg-gradient-to-r from-violetGlow to-neonPurple py-3 text-sm font-semibold text-white glow-btn">
+          คัดลอกบรีฟส่งทาง LINE
+        </button>
+        <button id="close-modal-btn-2" type="button" class="rounded-xl border border-purple-500/35 bg-midnight px-5 py-3 text-sm font-medium text-zinc-300 hover:text-white hover:border-purple-400 transition">
+          ปิด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-4 transition-all duration-300">
+    <div class="rounded-full border border-neonPurple/60 bg-[#1a102b]/95 px-6 py-3 text-sm font-medium text-white shadow-xl shadow-purple-900/60 backdrop-blur-md">
+      ✓ คัดลอกบรีฟเรียบร้อยแล้ว พร้อมวางส่งทาง LINE ได้เลย
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Mobile Hamburger Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // 2. Package Selection Auto-scroll & Auto-fill
+    const packageSelect = document.getElementById('package');
+    document.querySelectorAll('.select-package-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedPkg = btn.getAttribute('data-select-package');
+        if (selectedPkg) {
+          packageSelect.value = selectedPkg;
+        }
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 3. Simulated Interactive Audio Showcase Player
+    let activeTrackTimer = null;
+    let activeCard = null;
+    let activeUploadedAudio = null;
+    let activeUploadedCard = null;
+    const trackTimes = [0, 0, 0];
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function setCardPlayingState(card, isPlaying) {
+      card.querySelector('.icon-play').classList.toggle('hidden', isPlaying);
+      card.querySelector('.icon-pause').classList.toggle('hidden', !isPlaying);
+      const eq = card.querySelector('.eq-bars');
+      if (eq) eq.classList.toggle('playing', isPlaying);
+    }
+
+    function stopAllAudioPlayback() {
+      if (activeTrackTimer) {
+        clearInterval(activeTrackTimer);
+        activeTrackTimer = null;
+      }
+      if (activeCard) {
+        setCardPlayingState(activeCard, false);
+        activeCard = null;
+      }
+      if (activeUploadedAudio) {
+        activeUploadedAudio.pause();
+        activeUploadedAudio = null;
+      }
+      if (activeUploadedCard) {
+        setCardPlayingState(activeUploadedCard, false);
+        activeUploadedCard = null;
+      }
+    }
+
+    document.querySelectorAll('[data-track-id]').forEach((card) => {
+      const id = Number(card.getAttribute('data-track-id'));
+      const duration = Number(card.getAttribute('data-duration'));
+      const playBtn = card.querySelector('.track-play-btn');
+      const progressEl = card.querySelector('.track-progress');
+      const currentEl = card.querySelector('.track-current');
+
+      playBtn.addEventListener('click', () => {
+        // Pause if clicking currently active track
+        if (activeCard === card && activeTrackTimer) {
+          stopAllAudioPlayback();
+          return;
+        }
+
+        // Stop any other playing track (simulated or uploaded)
+        stopAllAudioPlayback();
+
+        activeCard = card;
+        setCardPlayingState(card, true);
+
+        activeTrackTimer = setInterval(() => {
+          trackTimes[id] += 1;
+          if (trackTimes[id] >= duration) {
+            trackTimes[id] = 0;
+            stopAllAudioPlayback();
+          }
+          const pct = (trackTimes[id] / duration) * 100;
+          progressEl.style.width = `${pct}%`;
+          currentEl.textContent = formatTime(trackTimes[id]);
+        }, 1000);
+      });
+    });
+
+    // 3.1 Upload Real Sample Songs to Showcase Grid
+    const showcaseGrid = document.getElementById('showcase-grid');
+    const sampleTitleInput = document.getElementById('sample-title');
+    const sampleMoodInput = document.getElementById('sample-mood');
+    const sampleFileInput = document.getElementById('sample-file-input');
+    const triggerSampleUploadBtn = document.getElementById('trigger-sample-upload-btn');
+
+    triggerSampleUploadBtn.addEventListener('click', () => {
+      sampleFileInput.click();
+    });
+
+    function createUploadedTrackCard(file, customTitle, customMood) {
+      const objectUrl = URL.createObjectURL(file);
+      const fallbackTitle = file.name.replace(/\.[^/.]+$/, '');
+      const title = customTitle || fallbackTitle;
+      const mood = customMood || 'เพลงตัวอย่าง';
+
+      const card = document.createElement('div');
+      card.className = 'glass-card glass-card-hover rounded-2xl p-5 flex flex-col gap-4 border-purple-400/35';
+
+      const audio = new Audio(objectUrl);
+      audio.preload = 'metadata';
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-display text-base font-semibold text-white truncate"></h3>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="eq-bars" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </span>
+              <p class="text-xs text-purple-300 truncate"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="rounded-full bg-purple-950/90 border border-purple-500/30 px-2.5 py-0.5 text-[11px] text-purple-200 max-w-[110px] truncate"></span>
+            <button type="button" class="delete-track-btn rounded-lg p-1.5 text-zinc-400 hover:bg-red-500/20 hover:text-red-300 transition" aria-label="ลบเพลงตัวอย่าง" title="ลบเพลงนี้">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-zinc-400 truncate"></p>
+
+        <div class="flex items-center gap-3 pt-1">
+          <button type="button" class="track-play-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violetGlow to-neonPurple text-white shadow-lg shadow-purple-900/50 hover:scale-105 transition" aria-label="เล่นเพลง">
+            <svg class="icon-play h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause hidden h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div class="flex-1">
+            <div class="track-progress-bar h-2 w-full rounded-full bg-zinc-800 overflow-hidden cursor-pointer">
+              <div class="track-progress h-full w-0 rounded-full bg-gradient-to-r from-violetGlow to-purple-300 transition-all duration-100"></div>
+            </div>
+            <div class="mt-1.5 flex justify-between text-[11px] text-zinc-500 font-mono">
+              <span class="track-current">0:00</span>
+              <span class="track-duration">--:--</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Safely populate text content
+      card.querySelector('h3').textContent = title;
+      card.querySelector('p.text-purple-300').textContent = 'อัปโหลดแล้ว · พร้อมฟัง';
+      card.querySelector('span.rounded-full').textContent = mood;
+      card.querySelector('p.text-zinc-400').textContent = `ไฟล์: ${file.name}`;
+
+      const playBtn = card.querySelector('.track-play-btn');
+      const deleteBtn = card.querySelector('.delete-track-btn');
+      const progressBar = card.querySelector('.track-progress-bar');
+      const progressFill = card.querySelector('.track-progress');
+      const currentEl = card.querySelector('.track-current');
+      const durationEl = card.querySelector('.track-duration');
+
+      audio.addEventListener('loadedmetadata', () => {
+        durationEl.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+          const pct = (audio.currentTime / audio.duration) * 100;
+          progressFill.style.width = `${pct}%`;
+        }
+        currentEl.textContent = formatTime(audio.currentTime);
+      });
+
+      audio.addEventListener('ended', () => {
+        stopAllAudioPlayback();
+        progressFill.style.width = '0%';
+        currentEl.textContent = '0:00';
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (activeUploadedAudio === audio && !audio.paused) {
+          stopAllAudioPlayback();
+          return;
+        }
+        stopAllAudioPlayback();
+        activeUploadedAudio = audio;
+        activeUploadedCard = card;
+        setCardPlayingState(card, true);
+        audio.play().catch(() => {
+          stopAllAudioPlayback();
+        });
+      });
+
+      // Click/tap progress bar to seek
+      progressBar.addEventListener('click', (e) => {
+        if (!audio.duration) return;
+        const rect = progressBar.getBoundingClientRect();
+        const clickX = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+        audio.currentTime = (clickX / rect.width) * audio.duration;
+      });
+
+      // Delete card and clean up audio URL
+      deleteBtn.addEventListener('click', () => {
+        if (activeUploadedAudio === audio) {
+          stopAllAudioPlayback();
+        }
+        URL.revokeObjectURL(objectUrl);
+        card.remove();
+      });
+
+      showcaseGrid.prepend(card);
+    }
+
+    sampleFileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const customTitle = sampleTitleInput.value.trim();
+      const customMood = sampleMoodInput.value.trim();
+
+      files.forEach((file, index) => {
+        // Use custom title only when uploading a single file; otherwise include filename fallback
+        const titleForFile = files.length === 1 ? customTitle : (customTitle ? `${customTitle} (${index + 1})` : '');
+        createUploadedTrackCard(file, titleForFile, customMood);
+      });
+
+      // Reset inputs so user can upload another file smoothly
+      sampleTitleInput.value = '';
+      sampleMoodInput.value = '';
+      sampleFileInput.value = '';
+    });
+
+    // 4. Audio Guide File Upload Instant Preview
+    const audioUpload = document.getElementById('audioUpload');
+    const audioPreviewWrapper = document.getElementById('audioPreviewWrapper');
+    const audioPreviewPlayer = document.getElementById('audioPreviewPlayer');
+    const audioFileName = document.getElementById('audioFileName');
+    let currentObjectUrl = null;
+    let uploadedFileName = '';
+
+    audioUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        audioPreviewWrapper.classList.add('hidden');
+        uploadedFileName = '';
+        return;
+      }
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+      }
+      currentObjectUrl = URL.createObjectURL(file);
+      audioPreviewPlayer.src = currentObjectUrl;
+      uploadedFileName = file.name;
+      audioFileName.textContent = `ไฟล์ตัวอย่าง: ${file.name}`;
+      audioPreviewWrapper.classList.remove('hidden');
+    });
+
+    // 5. Order Form Summary Modal & Copy to Clipboard
+    const briefForm = document.getElementById('brief-form');
+    const summaryModal = document.getElementById('summary-modal');
+    const summaryText = document.getElementById('summary-text');
+    const copyBriefBtn = document.getElementById('copy-brief-btn');
+    const toast = document.getElementById('toast');
+
+    function closeModal() {
+      summaryModal.classList.add('hidden');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('close-modal-btn-2').addEventListener('click', closeModal);
+    summaryModal.addEventListener('click', (e) => {
+      if (e.target === summaryModal) closeModal();
+    });
+
+    briefForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = document.getElementById('contact').value.trim();
+      const pkg = document.getElementById('package').value;
+      const recipient = document.getElementById('recipient').value;
+      const mood = document.getElementById('mood').value;
+      const tempo = document.getElementById('tempo').value;
+      const genre = document.getElementById('genre').value;
+      const story = document.getElementById('story').value.trim();
+      const keywords = document.getElementById('keywords').value.trim() || '-';
+      const refLink = document.getElementById('refLink').value.trim() || '-';
+      const dueDate = document.getElementById('dueDate').value || 'ยังไม่ระบุ';
+      const audioNote = uploadedFileName ? `${uploadedFileName} (จะส่งไฟล์ตามทางแชท)` : '-';
+
+      const formatted = [
+        '🎵 บรีฟสั่งทำเพลง — Takavood Music STUDIO',
+        '━━━━━━━━━━━━━━━━━━━━',
+        `• ผู้ติดต่อ: ${contact}`,
+        `• แพ็กเกจ: ${pkg}`,
+        `• แต่งให้: ${recipient}`,
+        `• โทน/อารมณ์: ${mood}`,
+        `• จังหวะ/สไตล์: ${tempo} / ${genre}`,
+        `• เรื่องราวหลัก: ${story}`,
+        `• คำสำคัญที่ต้องมี: ${keywords}`,
+        `• เพลงอ้างอิง: ${refLink}`,
+        `• ไฟล์เสียงไกด์: ${audioNote}`,
+        `• วันที่ต้องการรับไฟล์: ${dueDate}`,
+        '━━━━━━━━━━━━━━━━━━━━',
+      ].join('\n');
+
+      summaryText.value = formatted;
+      summaryModal.classList.remove('hidden');
+    });
+
+    function showToast() {
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    copyBriefBtn.addEventListener('click', () => {
+      try {
+        summaryText.select();
+        summaryText.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        showToast();
+      }
+    });
+  </script>
+</body>
+</html>
